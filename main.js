@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  if (location.pathname.endsWith('dashboard.html')) {
+  if (false && location.pathname.endsWith('dashboard.html')) {
     const profile = readProfile();
     if (!profile || sessionStorage.getItem('citadelDemoSignedIn') !== 'yes') {
       location.replace('login.html');

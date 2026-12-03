@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Join Citadel</title><link rel="stylesheet" href="css/style.css"><script src="js/main.js" defer></script></head><body><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">C</span><span>CITADEL<small>YOUR CAMPUS COMMUNITY</small></span></a><a class="text-link" href="index.html">← Back to home</a></header><main class="auth-wrap"><section class="auth-card"><p class="eyebrow">CREATE YOUR DEMO PROFILE</p><h1>Join the <span>community.</span></h1><p class="muted">Use fictional information for this academic demonstration. Do not enter real passwords or sensitive student details.</p><form id="register-form-php" action="php/register.php" method="post"><div class="form-grid"><label>First name<input name="firstName" required placeholder="e.g. Alex"></label><label>Last name<input name="lastName" required placeholder="e.g. Student"></label></div><label>Demo admission number<input name="admission" required placeholder="e.g. DEMO/001"></label><label>Username<input name="username" required minlength="3" placeholder="Choose a username"></label><label>Recovery email<input name="email" type="email" required placeholder="you@example.com"></label><div class="form-grid"><label>Password<input name="password" type="password" required minlength="8" id="reg-password" placeholder="At least 8 characters"></label><label>Confirm password<input name="confirm" type="password" required minlength="8" placeholder="Repeat password"></label></div><p class="form-hint" id="password-hint">Demo password strength will appear here.</p><label class="check-label"><input type="checkbox" required> I understand this is a demonstration website.</label><button class="button primary full" type="submit">Create demo profile ↗</button><p class="form-message" id="register-message" role="status"></p></form><p class="auth-switch">Already have a demo profile? <a href="login.html">Log in</a></p></section></main><footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">C</span><span>CITADEL<small>YOUR CAMPUS COMMUNITY</small></span></a><p>Connecting students, opportunities and campus life.</p><div class="socials"><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube ↗</a></div><small>© <span data-year></span> Citadel Student Portal · Academic project · Demo experience</small></footer><script>
+(function () {
+  var messages = {
+    missing: 'Please fill in every field.',
+    email: 'Please enter a valid email address.',
+    username: 'Username must be 3-30 characters: letters, numbers, dot, dash or underscore.',
+    short: 'Password must be at least 8 characters.',
+    mismatch: 'The two passwords do not match.',
+    dupreg: 'That registration number is already registered.',
+    dupuser: 'That username is already taken.',
+    error: 'Something went wrong. Please try again.'
+  };
+  var code = new URLSearchParams(window.location.search).get('status');
+  var box = document.getElementById('register-message');
+  if (code && box) { box.textContent = messages[code] || messages.error; }
+})();
+</script></body></html>
